@@ -1,58 +1,56 @@
-# 最小调用示例（示意输出，非评测案例结果）
+# 最小调用示例
+
+以下为**示意**，不是正式案例结果。
 
 ## 输入
 
 `case.json`：
 
 ```json
-{"case_id": "demo-001", "input_id": "demo-001", "pdf": "/abs/path/paper.pdf"}
+{
+  "case_id": "demo",
+  "pdf": "/tmp/demo.pdf",
+  "output_contract": {"answer": ""}
+}
 ```
 
 ## 调用
 
 ```bash
-python scripts/paper_notes.py --case case.json --out result.json
+python /skills/weekly-skill/scripts/pdf_readorder.py \
+  --case /tmp/case.json \
+  --out /app/output/result.json
 ```
 
-控制台输出：
-
-```json
-{"status": "ok", "card_fields": 6, "section_notes": 4, "knowledge_points": 9, "out": "result.json"}
-```
-
-## 示意输出（节选，字段值仅为示例）
+## 示意输出
 
 ```json
 {
-  "case_id": "demo-001",
+  "case_id": "demo",
+  "input_id": "demo",
   "status": "ok",
+  "answer": "",
   "result": {
-    "paper_card": {
-      "research_question": {
-        "label": "研究问题 / 论文目标",
-        "value": "Research question: can molecular structure predict crystallization behavior?",
-        "anchors": [{"cite_id": "p01-B005", "page": 1, "bbox": [60, 210, 288, 320], "role": "body", "quote": "..."}],
-        "status": "found"
-      },
-      "bibliography": {"label": "参考文献条目数", "value": 0, "status": "not_reported", "anchors": []}
-    },
-    "section_notes": [
+    "blocks": [
       {
-        "section": "2 Methods",
-        "level": 1,
+        "block_id": "p1-b3",
+        "text": "Abstract ...",
         "page": 1,
-        "summary": "We use a graph neural network with 3 layers...",
-        "anchor": {"cite_id": "p01-B009", "page": 1, "bbox": [...], "role": "heading"},
-        "evidence_anchors": [{"cite_id": "p01-B010", "page": 1, "bbox": [...], "role": "body"}],
-        "status": "found"
+        "bbox": [72, 90, 300, 150],
+        "column": "left"
       }
     ],
-    "knowledge_points": [{"term": "GNN = graph neural network", "kind": "abbreviation", "anchor": {...}}]
+    "headings": [
+      {"text": "1 Introduction", "page": 1, "level": 1}
+    ],
+    "dropped": []
   },
-  "evidence": [{"cite_id": "p01-B001", "page": 1, "bbox": [...], "role": "heading"}],
-  "uncertainty": ["fields_not_reported: bibliography"],
-  "changes": ["section_alignment: followed_paper_own_section_tree", "anchors: every_note_links_to_cite_id_page_bbox"]
+  "evidence": [
+    {"block_id": "p1-b3", "page": 1, "bbox": [72, 90, 300, 150], "region": "left"}
+  ],
+  "uncertainty": [],
+  "changes": ["read_order: left-column-before-right-column"]
 }
 ```
 
-> 以上数值、bbox、文本均为演示占位，不代表任何真实论文，也不是评测案例答案。
+注意：示意输出仅说明字段结构，不代表任何真实论文内容或正式评测结果。
