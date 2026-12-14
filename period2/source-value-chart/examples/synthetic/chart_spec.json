@@ -1,0 +1,27 @@
+{
+  "case_id": "synthetic-chart-001",
+  "chart_type": "bar",
+  "title": "Synthetic response by condition",
+  "source": {
+    "description": "Synthetic interface example only; not evaluation evidence",
+    "table": "source_data.csv",
+    "row_number_semantics": "source_row identifies the synthetic original table row"
+  },
+  "data": {
+    "x_column": "condition",
+    "series_column": "group",
+    "y_column": "response",
+    "error_column": "sd",
+    "n_column": "n",
+    "source_row_column": "source_row"
+  },
+  "x_axis": {"label": "Condition", "unit": "", "type": "category"},
+  "y_axis": {"label": "Response", "unit": "a.u.", "scale": "linear"},
+  "category_order": ["Baseline", "Stimulus"],
+  "series_order": ["Set A", "Set B"],
+  "error": {"kind": "SD", "description": "synthetic source-supplied standard deviation"},
+  "sample_size": {"meaning": "synthetic replicate count"},
+  "show_values": true,
+  "show_n": true,
+  "note": "Synthetic example only"
+}

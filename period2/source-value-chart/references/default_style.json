@@ -1,0 +1,43 @@
+{
+  "canvas": {
+    "width": 1000,
+    "height": 650,
+    "physical_width": "180mm",
+    "physical_height": "117mm",
+    "background": "#ffffff"
+  },
+  "font": {
+    "family": "Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+    "title_size": 24,
+    "axis_size": 18,
+    "tick_size": 14,
+    "legend_size": 15,
+    "annotation_size": 12
+  },
+  "layout": {
+    "left": 115,
+    "right": 40,
+    "top": 85,
+    "bottom": 115
+  },
+  "axis": {
+    "stroke": "#222222",
+    "width": 1.5,
+    "tick_count": 5,
+    "grid": true,
+    "grid_color": "#d9dee5"
+  },
+  "series": {
+    "palette": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442", "#000000"],
+    "markers": ["circle", "square", "triangle", "diamond"],
+    "dashes": ["", "7 4", "2 3", "10 3 2 3"],
+    "overrides": {},
+    "line_width": 2.5,
+    "marker_size": 6,
+    "bar_opacity": 0.88
+  },
+  "labels": {
+    "value_decimals": null,
+    "x_rotation": null
+  }
+}

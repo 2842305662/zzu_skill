@@ -1,0 +1,130 @@
+{
+  "case_id": "synthetic-graphical-abstract-demo",
+  "title": "Synthetic input A and response Y (interface example)",
+  "description": "Synthetic four-panel graphical abstract; not an evaluation result or evidence for a real study.",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "physical_width": "1600",
+    "physical_height": "900",
+    "font_family": "Arial, Helvetica, sans-serif"
+  },
+  "reading_order": ["question", "method", "results", "conclusion"],
+  "panels": [
+    {
+      "id": "question",
+      "statements": [
+        {
+          "text": "Is synthetic treatment A associated with synthetic response Y under the stated demo conditions?",
+          "evidence_locator": "synthetic_source.txt, sentence 1",
+          "evidence_strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "statements": [
+        {
+          "text": "Apply input A, then measure response Y.",
+          "evidence_locator": "synthetic_source.txt, sentence 2",
+          "evidence_strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "statements": [
+        {
+          "text": "The synthetic response was 2.0 a.u. for Control and 5.0 a.u. for Treatment A.",
+          "evidence_locator": "synthetic_data.csv, rows 2-3",
+          "evidence_strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "statements": [
+        {
+          "text": "Treatment A coincided with higher synthetic response Y; neither mechanism nor statistical significance is established.",
+          "evidence_locator": "synthetic_source.txt, sentence 2; synthetic_data.csv, rows 2-3",
+          "evidence_strength": "qualified",
+          "qualification": "synthetic association only"
+        }
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "entity-input-a",
+      "panel": "method",
+      "label": "Input A",
+      "type": "synthetic input",
+      "x": 25,
+      "y": 190,
+      "width": 110,
+      "height": 72,
+      "evidence_locator": "synthetic_source.txt, sentence 2"
+    },
+    {
+      "id": "entity-response-y",
+      "panel": "method",
+      "label": "Measure Y",
+      "type": "synthetic assay",
+      "x": 185,
+      "y": 190,
+      "width": 110,
+      "height": 72,
+      "shape": "ellipse",
+      "evidence_locator": "synthetic_source.txt, sentence 2"
+    }
+  ],
+  "relations": [
+    {
+      "id": "rel-workflow",
+      "source_id": "entity-input-a",
+      "target_id": "entity-response-y",
+      "type": "sequence",
+      "svg_element_id": "edge-rel-workflow",
+      "evidence_strength": "direct",
+      "evidence_locator": "synthetic_source.txt, sentence 2"
+    }
+  ],
+  "chart": {
+    "panel": "results",
+    "x": 20,
+    "y": 225,
+    "width": 500,
+    "height": 380,
+    "data_file": "synthetic_data.csv",
+    "category_column": "category",
+    "series_column": "series",
+    "value_column": "value",
+    "display_value_column": "display_value",
+    "category_order": ["Control", "Treatment A"],
+    "series": [
+      {"id": "response", "label": "Response Y", "color": "#0072B2", "pattern": "none"}
+    ],
+    "axis_label": "Synthetic response Y (a.u.)",
+    "unit": "a.u."
+  },
+  "data_mappings": [
+    {
+      "id": "map-response",
+      "source_file": "synthetic_data.csv",
+      "evidence_locator": "synthetic_data.csv, rows 2-3, columns category/series/value/display_value",
+      "series": "response",
+      "category_order": ["Control", "Treatment A"],
+      "unit": "a.u.",
+      "svg_element_ids": ["bar-response-1", "bar-response-2"]
+    }
+  ],
+  "scale_bars": [],
+  "schematic_note": "Synthetic example; workflow schematic not to scale; no significance test supplied.",
+  "abbreviations": [{"abbr": "a.u.", "definition": "arbitrary units"}],
+  "caption_only": [
+    {"text": "No physical scale, error model or mechanism is supplied.", "evidence_locator": "synthetic_source.txt, final sentence"}
+  ],
+  "omitted": [
+    {"candidate": "Molecular mechanism", "reason": "Not supplied; adding one would fabricate a causal relation."}
+  ]
+}

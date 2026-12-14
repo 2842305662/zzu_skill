@@ -1,0 +1,5 @@
+SYNTHETIC INTERFACE EXAMPLE — NOT SCIENTIFIC EVIDENCE FOR ANY REAL STUDY
+Sentence 1: The synthetic demonstration asks whether synthetic treatment A is associated with synthetic response Y under the stated demo conditions.
+Sentence 2: The synthetic workflow applies input A and then measures response Y; it does not establish a molecular mechanism or statistical significance.
+Sentence 3: The accompanying synthetic_data.csv is the sole source of plotted values, category labels, series labels and arbitrary units.
+No physical scale, effect significance, confidence interval, error model or downstream mechanism is supplied.

@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-chart-001",
+  "request": "Render the supplied synthetic source values as a grouped bar chart with SD error bars and per-group n; preserve editable SVG text and export PNG/PDF.",
+  "output_contract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["editable_source", "exports", "sources", "status", "uncertainty", "changes"],
+    "properties": {
+      "editable_source": {"type": "string"},
+      "exports": {"type": "array", "items": {"type": "string"}},
+      "sources": {"type": "array", "items": {"type": "object"}},
+      "status": {"type": "string", "enum": ["partial", "completed", "failed"]},
+      "uncertainty": {"type": "string"},
+      "changes": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}

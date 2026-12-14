@@ -1,0 +1,9 @@
+{
+  "series": {
+    "overrides": {
+      "Set A": {"color": "#0072B2"},
+      "Set B": {"color": "#D55E00"}
+    }
+  },
+  "labels": {"value_decimals": 1}
+}

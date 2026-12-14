@@ -1,0 +1,5 @@
+condition,group,response,sd,n,source_row
+Baseline,Set A,1.2,0.1,6,7
+Baseline,Set B,1.8,0.2,6,8
+Stimulus,Set A,2.4,0.3,5,9
+Stimulus,Set B,3.1,0.2,5,10
