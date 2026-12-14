@@ -1,0 +1,4 @@
+SYNTHETIC MATERIAL — NOT A REAL PAPER
+Section S1, sentence 1: “Method S reduced synthetic latency from 10 units to 8 units under condition C.”
+Section S2, sentence 1: “The synthetic observation is limited to one simulated condition.”
+These statements exist only to exercise evidence locators and must never be reused as scientific facts.

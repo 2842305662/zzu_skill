@@ -1,0 +1,35 @@
+{
+  "example_only": true,
+  "case_id": "SYNTHETIC-PPT-001",
+  "audience": "synthetic_reviewers",
+  "duration_seconds": 60,
+  "slides": [
+    {
+      "slide_id": "S01",
+      "title": "合成方法 S 在条件 C 下降低延迟",
+      "claim": "仅限合成条件 C：延迟由 10 units 变为 8 units。",
+      "on_slide_text": "10 → 8 units\n单一模拟条件，不外推",
+      "evidence": [
+        {
+          "fact_id": "F-S1-001",
+          "source_file": "synthetic_source.txt",
+          "locator": "Section S1, sentence 1",
+          "supports": "两个数值、单位、条件与来源类型",
+          "source_type": "synthetic_result"
+        },
+        {
+          "fact_id": "F-S2-001",
+          "source_file": "synthetic_source.txt",
+          "locator": "Section S2, sentence 1",
+          "supports": "局限表述",
+          "source_type": "synthetic_limitation"
+        }
+      ],
+      "speaker_notes": "先说明这是接口演示，再强调 condition C；结尾用一句话过渡到局限，不复读标题。",
+      "time_seconds": 60,
+      "layout_intent": "真实 title-and-content layout；标题和正文写入对应 placeholder",
+      "qa_links": ["Q: 能否外推？ A: 不能；见 S2。"],
+      "uncertainties": ["无真实论文、模板或渲染；不声称完成正式任务。"]
+    }
+  ]
+}

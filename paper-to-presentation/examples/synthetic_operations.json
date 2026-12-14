@@ -1,0 +1,21 @@
+{
+  "example_only": true,
+  "operations": [
+    {
+      "op_id": "SYNTHETIC-E01",
+      "op": "set_text",
+      "slide": 1,
+      "target": {"idx": 1},
+      "text": "10 → 8 units\n仅条件 C；不作普遍结论",
+      "reason": "压缩正文，同时保留数值、单位和条件",
+      "fact_ids": ["F-S1-001", "F-S2-001"]
+    },
+    {
+      "op_id": "SYNTHETIC-E02",
+      "op": "set_notes",
+      "slide": 1,
+      "notes": "先指向两个合成数值，再说明模拟条件；若被问外推，回到 S2 的限制。",
+      "reason": "让备注补充读图顺序与过渡，而非复读页面"
+    }
+  ]
+}

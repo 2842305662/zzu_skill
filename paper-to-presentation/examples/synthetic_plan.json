@@ -1,0 +1,43 @@
+{
+  "example_only": true,
+  "case_id": "SYNTHETIC-PPT-001",
+  "audience": "synthetic_reviewers",
+  "expected_slide_count": 1,
+  "duration_seconds": 60,
+  "slides": [
+    {
+      "slide_id": "S01",
+      "title": "合成方法 S 在条件 C 下降低延迟",
+      "claim": "仅限合成条件 C：延迟由 10 units 变为 8 units。",
+      "narrative_role": "evidence",
+      "layout_name": "Title and Content",
+      "title_placeholder": {"idx": 0},
+      "body_placeholder": {"idx": 1},
+      "footer_placeholder": {"idx": 30},
+      "footer": "Synthetic material / S1–S2",
+      "on_slide_text": "10 → 8 units\n单一模拟条件，不外推",
+      "visual": {"kind": "none", "reason": "源材料无图，不生成假曲线"},
+      "images": [],
+      "evidence": [
+        {
+          "fact_id": "F-S1-001",
+          "source_file": "synthetic_source.txt",
+          "locator": "Section S1, sentence 1",
+          "supports": "两个数值、单位、条件与来源类型",
+          "source_type": "synthetic_result"
+        },
+        {
+          "fact_id": "F-S2-001",
+          "source_file": "synthetic_source.txt",
+          "locator": "Section S2, sentence 1",
+          "supports": "局限表述",
+          "source_type": "synthetic_limitation"
+        }
+      ],
+      "speaker_notes": "先说明这是接口演示，再强调 condition C；结尾用一句话过渡到局限，不复读标题。",
+      "time_seconds": 60,
+      "qa_links": ["Q: 能否外推？ A: 不能；见 S2。"],
+      "uncertainties": ["合成示例不对应真实论文或正式任务。"]
+    }
+  ]
+}

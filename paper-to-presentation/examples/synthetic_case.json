@@ -1,0 +1,25 @@
+{
+  "case_id": "SYNTHETIC-PPT-001",
+  "instruction": "合成最小示例：把一段虚构研究材料组织为一页，不对应正式测试。",
+  "materials": [
+    {"path": "synthetic_source.txt", "role": "paper_like_source"}
+  ],
+  "template": "synthetic_template.pptx",
+  "audience": "synthetic_reviewers",
+  "duration_seconds": 60,
+  "slide_count": 1,
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string", "enum": ["partial", "success", "failed"]},
+      "deck": {"type": "string"},
+      "evidence": {"type": "array"},
+      "sources": {"type": "array"},
+      "uncertainties": {"type": "array"},
+      "change_records": {"type": "array"},
+      "artifacts": {"type": "object"}
+    },
+    "required": ["case_id", "status", "deck", "evidence", "sources", "uncertainties", "change_records"]
+  }
+}
