@@ -1,0 +1,46 @@
+{
+  "case_id": "synthetic-route-demo-001",
+  "title": "Synthetic apparatus and technical route interface example",
+  "description": "Invented components and operations demonstrate interface semantics only, not an experimental recommendation.",
+  "canvas": {"width": 1400, "height": 810, "physical_width": "280mm", "physical_height": "162mm"},
+  "containers": [
+    {"id": "stage-lane-1", "label": "Stage 1 — synthetic preparation", "x": 40, "y": 90, "width": 590, "height": 250, "entity_ids": ["feed", "pump"], "evidence_locator": "synthetic specification"},
+    {"id": "stage-lane-2", "label": "Stage 2 — synthetic reaction", "x": 660, "y": 90, "width": 280, "height": 250, "entity_ids": ["reactor"], "evidence_locator": "synthetic specification"},
+    {"id": "stage-lane-3", "label": "Stage 3 — synthetic separation", "x": 980, "y": 90, "width": 370, "height": 410, "entity_ids": ["separator", "product"], "evidence_locator": "synthetic specification"}
+  ],
+  "entities": [
+    {"id": "feed", "label": "Synthetic feed tank", "sublabel": "Step 1", "entity_kind": "component", "x": 70, "y": 170, "width": 180, "height": 100, "ports": [{"id": "out", "label": "out", "dx": 180, "dy": 50}], "evidence_locator": "synthetic specification"},
+    {"id": "pump", "label": "Synthetic pump", "sublabel": "Step 2", "entity_kind": "component", "x": 370, "y": 170, "width": 180, "height": 100, "ports": [{"id": "in", "label": "in", "dx": 0, "dy": 50}, {"id": "out", "label": "out", "dx": 180, "dy": 50}, {"id": "energy_in", "label": "energy", "dx": 90, "dy": 100}, {"id": "return_in", "label": "return in", "dx": 0, "dy": 80}], "evidence_locator": "synthetic specification"},
+    {"id": "power", "label": "Synthetic power unit", "entity_kind": "energy_source", "x": 80, "y": 400, "width": 180, "height": 80, "ports": [{"id": "out", "label": "energy out", "dx": 180, "dy": 40}], "evidence_locator": "synthetic specification"},
+    {"id": "controller", "label": "Synthetic controller", "entity_kind": "controller", "x": 700, "y": 10, "width": 200, "height": 70, "ports": [{"id": "out", "label": "signal", "dx": 0, "dy": 35}], "evidence_locator": "synthetic specification"},
+    {"id": "reactor", "label": "Synthetic reactor", "sublabel": "Step 3", "entity_kind": "component", "x": 700, "y": 170, "width": 200, "height": 100, "ports": [{"id": "in", "label": "in", "dx": 0, "dy": 50}, {"id": "out", "label": "out", "dx": 200, "dy": 50}, {"id": "signal_in", "label": "control", "dx": 90, "dy": 0}], "evidence_locator": "synthetic specification"},
+    {"id": "separator", "label": "Synthetic separator", "sublabel": "Step 4", "entity_kind": "component", "x": 1020, "y": 170, "width": 180, "height": 100, "ports": [{"id": "in", "label": "in", "dx": 0, "dy": 50}, {"id": "product_out", "label": "product", "dx": 180, "dy": 35}, {"id": "recycle_out", "label": "return", "dx": 90, "dy": 100}], "evidence_locator": "synthetic specification"},
+    {"id": "product", "label": "Synthetic product collector", "sublabel": "Step 5", "entity_kind": "output", "x": 1020, "y": 360, "width": 180, "height": 90, "shape": "ellipse", "ports": [{"id": "in", "label": "in", "dx": 180, "dy": 45}], "evidence_locator": "synthetic specification"}
+  ],
+  "relations": [
+    {"id": "flow-1", "source_id": "feed", "target_id": "pump", "source_port": "out", "target_port": "in", "type": "material_flow", "direction": "source_to_target", "label": "synthetic feed", "step_id": "step-1", "svg_element_id": "edge-flow-1", "evidence_locator": "synthetic specification"},
+    {"id": "flow-2", "source_id": "pump", "target_id": "reactor", "source_port": "out", "target_port": "in", "type": "material_flow", "direction": "source_to_target", "label": "synthetic stream", "step_id": "step-2", "svg_element_id": "edge-flow-2", "evidence_locator": "synthetic specification"},
+    {"id": "flow-3", "source_id": "reactor", "target_id": "separator", "source_port": "out", "target_port": "in", "type": "material_flow", "direction": "source_to_target", "label": "synthetic effluent", "step_id": "step-3", "svg_element_id": "edge-flow-3", "evidence_locator": "synthetic specification"},
+    {"id": "flow-4", "source_id": "separator", "target_id": "product", "source_port": "product_out", "target_port": "in", "type": "material_flow", "direction": "source_to_target", "label": "synthetic product", "route": [[1200, 205], [1310, 205], [1310, 405], [1200, 405]], "step_id": "step-4", "svg_element_id": "edge-flow-4", "evidence_locator": "synthetic specification"},
+    {"id": "energy-1", "source_id": "power", "target_id": "pump", "source_port": "out", "target_port": "energy_in", "type": "energy_flow", "direction": "source_to_target", "label": "synthetic energy", "route": [[260, 440], [320, 440], [320, 300], [460, 300], [460, 270]], "svg_element_id": "edge-energy-1", "evidence_locator": "synthetic specification"},
+    {"id": "information-1", "source_id": "controller", "target_id": "reactor", "source_port": "out", "target_port": "signal_in", "type": "information_flow", "direction": "source_to_target", "label": "synthetic control", "route": [[700, 45], [660, 45], [660, 140], [790, 140], [790, 170]], "svg_element_id": "edge-information-1", "evidence_locator": "synthetic specification"},
+    {"id": "return-1", "source_id": "separator", "target_id": "pump", "source_port": "recycle_out", "target_port": "return_in", "type": "recycle", "direction": "source_to_target", "label": "synthetic recycle stream", "route": [[1110, 270], [1110, 550], [600, 550], [600, 320], [340, 320], [340, 250], [370, 250]], "svg_element_id": "edge-return-1", "evidence_locator": "synthetic specification"},
+    {"id": "sequence-1", "source_id": "feed", "target_id": "pump", "type": "sequence", "direction": "source_to_target", "label": "1 → 2", "route": [[160, 170], [160, 140], [460, 140], [460, 170]], "step_id": "step-2", "svg_element_id": "edge-sequence-1", "evidence_locator": "synthetic specification"}
+  ],
+  "steps": [
+    {"id": "step-1", "label": "Synthetic feed", "step_number": "1", "stage_id": "stage-1", "depends_on": [], "evidence_locator": "synthetic specification"},
+    {"id": "step-2", "label": "Synthetic pumping", "step_number": "2", "stage_id": "stage-1", "depends_on": ["step-1"], "evidence_locator": "synthetic specification"},
+    {"id": "step-3", "label": "Synthetic reaction", "step_number": "3", "stage_id": "stage-2", "depends_on": ["step-2"], "evidence_locator": "synthetic specification"},
+    {"id": "step-4", "label": "Synthetic separation", "step_number": "4", "stage_id": "stage-3", "depends_on": ["step-3"], "evidence_locator": "synthetic specification"},
+    {"id": "step-5", "label": "Synthetic collection", "step_number": "5", "stage_id": "stage-3", "depends_on": ["step-4"], "evidence_locator": "synthetic specification"}
+  ],
+  "stages": [
+    {"id": "stage-1", "label": "Synthetic preparation", "objective": "synthetic preparation", "methods": ["synthetic feed and pumping"], "inputs": ["synthetic feed"], "outputs": ["synthetic stream"], "depends_on": [], "evidence_locator": "synthetic specification"},
+    {"id": "stage-2", "label": "Synthetic reaction", "objective": "synthetic conversion", "methods": ["synthetic reactor"], "inputs": ["synthetic stream"], "outputs": ["synthetic effluent"], "depends_on": ["stage-1"], "evidence_locator": "synthetic specification"},
+    {"id": "stage-3", "label": "Synthetic separation", "objective": "synthetic collection", "methods": ["synthetic separator"], "inputs": ["synthetic effluent"], "outputs": ["synthetic product", "synthetic recycle stream"], "depends_on": ["stage-2"], "evidence_locator": "synthetic specification"}
+  ],
+  "data_mappings": [],
+  "legend": {"x": 60, "y": 650, "columns": 4, "column_width": 330, "title": "Synthetic flow and sequence legend"},
+  "note": "Synthetic interface example only; not a validated apparatus; schematic, not to scale",
+  "uncertainties": []
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "synthetic-bio-demo-001",
+  "title": "Synthetic mechanism interface example",
+  "description": "Synthetic entities only; demonstrates identifiers and visual grammar, not biological evidence.",
+  "allow_inferred": false,
+  "canvas": {"width": 1200, "height": 790, "physical_width": "240mm", "physical_height": "158mm"},
+  "containers": [
+    {"id": "membrane-demo", "label": "Synthetic membrane", "kind": "membrane", "x": 60, "y": 120, "width": 1080, "height": 40, "spanning_entity_ids": ["entity-R"], "label_above": "synthetic outside", "label_below": "synthetic inside", "evidence_locator": "synthetic specification"},
+    {"id": "cytosol-demo", "label": "Synthetic cytosol", "kind": "compartment", "x": 60, "y": 200, "width": 1080, "height": 220, "entity_ids": ["entity-A-c", "entity-B-c"], "evidence_locator": "synthetic specification"},
+    {"id": "nucleus-demo", "label": "Synthetic nucleus", "kind": "compartment", "x": 60, "y": 455, "width": 1080, "height": 160, "entity_ids": ["entity-A-n", "entity-G"], "evidence_locator": "synthetic specification"}
+  ],
+  "entities": [
+    {"id": "entity-R", "label": "Synthetic receptor R", "entity_kind": "protein", "x": 180, "y": 95, "width": 180, "height": 90, "fill": "#fff4e5", "evidence_locator": "synthetic specification"},
+    {"id": "entity-A-c", "label": "Synthetic A", "sublabel": "cytosolic state", "entity_kind": "protein", "x": 200, "y": 270, "width": 180, "height": 90, "evidence_locator": "synthetic specification"},
+    {"id": "entity-B-c", "label": "Synthetic B", "sublabel": "cytosolic state", "entity_kind": "protein", "x": 650, "y": 270, "width": 180, "height": 90, "evidence_locator": "synthetic specification"},
+    {"id": "entity-A-n", "label": "Synthetic A", "sublabel": "nuclear state", "entity_kind": "protein", "x": 200, "y": 495, "width": 180, "height": 90, "evidence_locator": "synthetic specification"},
+    {"id": "entity-G", "label": "Synthetic gene G", "entity_kind": "gene", "x": 650, "y": 495, "width": 180, "height": 90, "shape": "ellipse", "fill": "#eaf4e2", "evidence_locator": "synthetic specification"}
+  ],
+  "relations": [
+    {"id": "rel-1", "source_id": "entity-R", "target_id": "entity-A-c", "type": "activation", "direction": "source_to_target", "svg_element_id": "edge-rel-1", "evidence_locator": "synthetic specification"},
+    {"id": "rel-2", "source_id": "entity-A-c", "target_id": "entity-B-c", "type": "phosphorylation", "direction": "source_to_target", "svg_element_id": "edge-rel-2", "evidence_locator": "synthetic specification"},
+    {"id": "rel-3", "source_id": "entity-B-c", "target_id": "entity-A-c", "type": "inhibition", "direction": "source_to_target", "role": "feedback", "route": [[740, 360], [740, 400], [290, 400], [290, 360]], "svg_element_id": "edge-rel-3", "evidence_locator": "synthetic specification"},
+    {"id": "rel-4", "source_id": "entity-A-c", "target_id": "entity-A-n", "type": "translocation", "direction": "source_to_target", "from_location": "cytosol-demo", "to_location": "nucleus-demo", "route": [[200, 315], [120, 315], [120, 540], [200, 540]], "svg_element_id": "edge-rel-4", "evidence_locator": "synthetic specification"},
+    {"id": "rel-5", "source_id": "entity-A-n", "target_id": "entity-G", "type": "activation", "direction": "source_to_target", "svg_element_id": "edge-rel-5", "evidence_locator": "synthetic specification"}
+  ],
+  "data_mappings": [],
+  "legend": {"x": 70, "y": 680, "columns": 4, "column_width": 270, "title": "Synthetic relation legend"},
+  "note": "Synthetic interface example only; schematic, not to scale; no biological claim",
+  "uncertainties": []
+}
